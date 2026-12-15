@@ -6,7 +6,7 @@ SANITIZER_FLAGS ?= -O1 -g -std=c++20 -pthread -Wall -Wextra -Wpedantic -Wconvers
 TECTONIC ?= tectonic
 SOURCE_DATE_EPOCH ?= 1788739200
 
-.PHONY: verify test test-search lint-search verify-result verify-evidence verify-seven-core-outputs replay-seven-core plateau core-direct core-direct-single seven-core-direct seven-core-direct-single seven-core-independent seven-core-independent-self-test seven-core-independent-clang-self-test seven-core-independent-sanitizer-self-test paper-build paper-bundle release-assets verify-release-assets archival-release release-manifest verify-release-manifest search-12 search-11 search-exchange cnf-12 cnf-11 branch-cnf orbit-cnf core-cnf orbits
+.PHONY: verify test test-search lint-search verify-result verify-evidence verify-seven-core-outputs replay-seven-core replay-empty-cell plateau core-direct core-direct-single seven-core-direct seven-core-direct-single seven-core-independent seven-core-independent-self-test seven-core-independent-clang-self-test seven-core-independent-sanitizer-self-test paper-build paper-bundle release-assets verify-release-assets archival-release release-manifest verify-release-manifest search-12 search-11 search-exchange cnf-12 cnf-11 branch-cnf orbit-cnf core-cnf orbits
 
 verify:
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) tools/verify_code.py data/baseline_code_12.txt
@@ -45,6 +45,30 @@ replay-seven-core: build/seven-core-independent
 		build/results/seven-core-rust-single.txt \
 		build/results/seven-core-rust-parallel.txt \
 		build/results/seven-core-cpp.txt
+
+build/empty-cell-search: src/empty_cell_search.cpp
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+replay-empty-cell: build/empty-cell-search
+	mkdir -p build/results
+	build/empty-cell-search > build/results/empty-cell.txt
+	cat build/results/empty-cell.txt
+	cmp evidence/empty-cell.txt build/results/empty-cell.txt
+
+.PHONY: replay-global-plateau
+
+build/minimum-defect: src/minimum_defect.cpp
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+replay-global-plateau: build/minimum-defect
+	mkdir -p build/results
+	build/minimum-defect > build/results/minimum-defect.txt
+	$(PYTHON) tools/verify_defect.py build/results/minimum-defect.txt \
+		--manifest data/search/plateau_classes.json \
+		--expected evidence/global-plateau.json > build/results/global-plateau.json
+	@echo "All four classes checked. See build/results/global-plateau.json."
 
 plateau:
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) tools/analyze_plateau.py
