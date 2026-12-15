@@ -1,0 +1,13 @@
+controls: 2187 words covered, 12 deletions rejected, 18 lifts recovered
+least 2 partitions 5610 seven-cliques 0
+holes:frequency
+least 3 partitions 10395 seven-cliques 2874
+holes:frequency 198:60 205:420 221:840 230:1260 286:210 433:42 436:42
+d tuples full-0 full-1 full-2 full-3 full-4 tails active axes squares
+0 18601331 0 0 0 0 0 0 0 0 0
+1 128912280 178 0 0 0 0 178 178 0 0
+2 179447229 29303 410 11 0 0 455039 455140 0 0
+3 3002057 8578 0 0 0 0 8578 8654 30 30
+4 0 0 0 0 0 0 0 0 0 0
+5 0 0 0 0 0 0 0 0 0 0
+PASS: no 11-row cover, 12-row cover verified
