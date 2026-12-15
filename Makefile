@@ -56,6 +56,20 @@ replay-empty-cell: build/empty-cell-search
 	cat build/results/empty-cell.txt
 	cmp evidence/empty-cell.txt build/results/empty-cell.txt
 
+.PHONY: replay-global-plateau
+
+build/minimum-defect: src/minimum_defect.cpp
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+replay-global-plateau: build/minimum-defect
+	mkdir -p build/results
+	build/minimum-defect > build/results/minimum-defect.txt
+	$(PYTHON) tools/verify_defect.py build/results/minimum-defect.txt \
+		--manifest data/search/plateau_classes.json \
+		--expected evidence/global-plateau.json > build/results/global-plateau.json
+	@echo "All four classes checked. See build/results/global-plateau.json."
+
 plateau:
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) tools/analyze_plateau.py
 
